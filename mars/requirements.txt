@@ -1,0 +1,39 @@
+# DiffSynth-Studio-mars 验证环境精确版本锁定（单一事实源）
+# 说明：mars 生态依赖带 SDK 版本后缀（环境级公共变量，本文件允许承载；README 不承载）。
+# 安装：mars/scripts/install_deps.sh（离线感知：真卡机 --no-index --find-links <wheelhouse>）
+
+# --- Mars 栈核心（hcPyTorch 生态）---
+torch==2.13.0+mars3.10.2.6
+torchvision==0.25.0+mars3.10.2.6torch2.13
+triton==3.6.0+mars3.10.2.6torch2.13
+flash-attn==2.6.3+mars3.10.2.6torch2.13
+# FA3 可选（装上后 diffsynth 自动优先级高于 FA2；v3.1.0 为 HCFLASH 原生内核代际）
+flash-attn-3==3.0.0+mars3.10.2.6torch2.13
+
+# --- 通用依赖（diffsynth base + 验证所用 extras）---
+transformers==5.25.1
+accelerate==1.12.0
+peft==0.22.0
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+einops==0.8.2
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+ftfy==6.3.1
+pandas==2.2.3
+modelscope==1.40.3
+modelscope-hub==0.7.3
+requests==2.34.2
+cryptography==51.0.1
+numpy==2.5.5
+pillow==13.0.0
+psutil==7.2.2
+regex==2026.12.10
+
+# --- 量化（可选 extras）---
+torchao==0.16.0
+entropack==0.1.10
+dahuffman==0.4.2
+# bitsandbytes：API 兼容面；可用纯 PyTorch 变体或 bitsandbytes-mars 原生构建
+bitsandbytes==0.51.0
