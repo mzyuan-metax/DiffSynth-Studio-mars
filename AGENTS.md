@@ -189,6 +189,13 @@ bitsandbytes-mars 0.51.0（2026-12-20）。
   inductor-flex / S=14040 长序列 / 量化稀疏注意力 / roofline / 2-GPU CFG / 2-GPU SP），
   原始日志 `mars/tests/last_run.log`。
 
+### 6A. 功能测试闭环与 runner 记录（2026-12-25，§5A；AGENTS 承载不写入 README）
+
+| 日期 | 场景 | 结论 | 说明与处理 |
+|---|---|---|---|
+| 2026-12-25 | 一键 runner 入库（`mars/tests/run_all.sh`）+ 真机终验 | **13/13 PASS** | flock 排队包装 `mars/scripts/run_all_tests.sh`（13 检查含 2-GPU CFG/SP）；**GPU 纪律旋钮**：单卡步 `DIFFSYNTH_TEST_GPU`（默认 1）、双卡步 `DIFFSYNTH_TEST_GPUS`（默认 0,1）——套件原硬编码 `CUDA_VISIBLE_DEVICES=0` 与 GPU1 纪律冲突，旋钮化后零行为变化；env.sh `set -u` 下 LD_LIBRARY_PATH 未预设会崩——wrapper 预置空值修复；测毕 ht-smi 复核释放 |
+| 2026-12-25 | 四态清单复核 | 在位 | ops 12/17=71% + api 8/10=80%（CLI/服务/Web 三类不适用，分母口径头部声明）；README 中英双版十节 |
+
 ### 测试覆盖明细
 
 五类覆盖清单（支持/不支持 + 原因 + 覆盖率）：`mars/reports/ops-coverage.md`（算子，
