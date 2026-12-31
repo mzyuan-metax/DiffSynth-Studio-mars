@@ -5,14 +5,20 @@
 ## 1. Overview
 
 DiffSynth-Studio is ModelScope's integrated diffusion-model inference/training
-framework: 100+ models across images (Qwen-Image, Flux, SD/SDXL, HiDream,
-Z-Image, MiniMax-H3, ...), video (Wan2.x, LTX2, MAGI-2, Vidu S3, ...) and
-audio/music (ACE-Step, MiniMax-Music3, ...), with built-in memory management
-(offload/disk/quantization), LoRA, distributed training/inference (FSDP2 /
-sequence parallel / expert parallel) and pluggable attention backends. This
-repository ports it to the **Mars HTHPCC stack** with **zero source
-modification** (upstream is device-neutral pure PyTorch) plus dependency-stack
-alignment, verified end-to-end on real Mars GPU hardware.
+framework. Coverage:
+
+1. 100+ models across images (Qwen-Image, Flux, SD/SDXL, HiDream, Z-Image,
+   MiniMax-H3, ...), video (Wan2.x, LTX2, MAGI-2, Vidu S3, ...) and
+   audio/music (ACE-Step, MiniMax-Music3, ...).
+2. Built-in memory management (offload/disk/quantization) and LoRA.
+3. Distributed training/inference (FSDP2 / sequence parallel / expert parallel).
+4. Pluggable attention backends.
+
+This repository ports it to the **Mars HTHPCC stack**:
+
+1. **Zero source modification** (upstream is device-neutral pure PyTorch).
+2. Dependency-stack alignment.
+3. Verified end-to-end on real Mars GPU hardware.
 
 > Upstream source: [modelscope/DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio) (Apache-2.0).
 > Version line and release identifiers (incl. SDK version) live in

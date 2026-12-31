@@ -4,12 +4,21 @@
 
 ## 1. 概述
 
-DiffSynth-Studio 是 ModelScope 团队的扩散模型推理/训练一体化框架：覆盖图像（Qwen-Image、Flux、
-SD/SDXL、HiDream、Z-Image、MiniMax-H3 等）、视频（Wan2.x、LTX2、MAGI-2、Vidu S3 等）、音频/音乐
-（ACE-Step、MiniMax-Music3 等）百余个模型，内置显存管理（offload/disk/量化）、LoRA、分布式
-（FSDP2/序列并行/专家并行）与可插拔注意力后端。本仓库将其移植到 **Mars HTHPCC 计算栈**：
-上游代码设备中立（纯 PyTorch、`torch.cuda` 标准命名空间、零 CUDA 扩展），移植以**零源码修改**
-+ 依赖栈对齐完成，并已在真实 Mars GPU 上完成主路径与注意力/量化/Triton kernel 验证。
+DiffSynth-Studio 是 ModelScope 团队的扩散模型推理/训练一体化框架。能力覆盖：
+
+1. 图像（Qwen-Image、Flux、SD/SDXL、HiDream、Z-Image、MiniMax-H3 等）、视频
+   （Wan2.x、LTX2、MAGI-2、Vidu S3 等）、音频/音乐（ACE-Step、MiniMax-Music3
+   等）百余个模型。
+2. 内置显存管理（offload/disk/量化）与 LoRA。
+3. 分布式训练/推理（FSDP2/序列并行/专家并行）。
+4. 可插拔注意力后端。
+
+本仓库将其移植到 **Mars HTHPCC 计算栈**：
+
+1. **零源码修改**（上游代码设备中立：纯 PyTorch、`torch.cuda` 标准命名空间、
+   零 CUDA 扩展）。
+2. 依赖栈对齐完成。
+3. 已在真实 Mars GPU 上完成主路径与注意力/量化/Triton kernel 验证。
 
 > 上游源：[modelscope/DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio)（Apache-2.0）。
 
